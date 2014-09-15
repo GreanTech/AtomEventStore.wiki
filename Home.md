@@ -13,6 +13,12 @@ It was created to solve a particular set of problems:
 
 As always in software development, there are trade-offs involved, so while AtomEventStore is designed mainly with the above goals in mind, it's not optimized for low latency, efficient storage, or fastest possible transmission times. It's also not designed to handle concurrent writes; the applications using AtomEventStore are expected to address this problem through applications of the Single Writer pattern.
 
+## TDD Friendly
+
+AtomEventStore comes with a built-in in-memory storage option optimal for unit testing. Since AtomEventStore is based on storing data as Atom Feed documents, the in-memory store simply keeps the documents in memory as strings.
+
+The [[AtomEventsInMemory|AtomEventsInMemory]] storage class is even thread-safe, which also enables you to use it in Integration Tests, or other types of (near) full stack tests.
+
 # Credits
 
 The idea that an Event Store can be modelled as a Linked List was originally put to my attention by [Yves Reynhout](http://seabites.wordpress.com) in his article [Your EventStream is a linked list](http://bit.ly/AqearV).  

@@ -49,7 +49,16 @@ However, when a page has been filled up, a new page is created first, after whic
 
 Since Optimistic Concurrency can't be guaranteed be all storage implementations, the clients have the responsibility to prevent concurrency conflicts. The easiest way to do that is to use a single writer per event stream.
 
-Event streams are append-only, so multiple concurrent readers can read the same event stream without concurrency conflicts.   
+Event streams are append-only, so multiple concurrent readers can read the same event stream without concurrency conflicts.
+
+## Reusable
+
+Although AtomEventStore comes with a few usable storage implementations out of the box, it's designed around the [SOLID principles](http://bit.ly/YOB2I0) in order to be reusable.
+
+- If you need to use another storage mechanism, you can [[write a custom storage implementation|Writing a custom storage implementation]].
+- If you need to use a custom XML serializer, you can [[write one|Writing a custom XML serializer]].
+
+Additionally, AtomEventStore's most frequently accessed APIs are based on the already well-defined interfaces `IEnumerable<T>` and `IObserver<T>`.
 
 # Credits
 

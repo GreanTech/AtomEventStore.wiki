@@ -1,0 +1,3 @@
+AtomEventStore works well with Platform-as-a-Service (PaaS) offerings such as Microsoft Azure, because it doesn't rely on a server component. AtomEventStore is a client library that utilizes a well-known storage format (Atom Syndication Format). Since the client library writes directly to files or the like, it can also be used with e.g. Azure BLOB storage. This is PaaS friendly because you don't have to install and maintain a virtual machine to host a database server.
+
+The optional [[AtomEventsOnAzure|AtomEventsOnAzure]] storage class supports Microsoft Azure BLOB storage.

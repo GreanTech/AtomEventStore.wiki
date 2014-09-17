@@ -4,7 +4,7 @@ AtomEventStore is a .NET library that uses the Atom Syndication Format to provid
 
 It was created to solve a particular set of problems:
 
-- It should support [[Test-Driven Development|TDD Friendly]] (particularly Outside-In TDD, or [GOOS](http://amzn.to/VI81bP)-style TDD) without adding much overhead.
+- It should [[support Test-Driven Development|TDD Friendly]] (particularly Outside-In TDD, or [GOOS](http://amzn.to/VI81bP)-style TDD) without adding much overhead.
 - It should work well with **Platform-as-a-Service** solutions such as Microsoft Azure.
 - It should be **scalable**.
 - It should be **lock-free**.

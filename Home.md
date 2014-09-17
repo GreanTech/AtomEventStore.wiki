@@ -8,19 +8,10 @@ It was created to solve a particular set of problems:
 - It should [[work well with Platform-as-a-Service|PaaS Friendly]] solutions such as Microsoft Azure.
 - It should be [[scalable|Scalable]].
 - It should be [[lock-free|Lock-free]].
-- It should be **reusable**.
+- It should be [[reusable|Reusable]].
 - It should be reasonably **efficient**.
 
 As always in software development, there are trade-offs involved, so while AtomEventStore is designed mainly with the above goals in mind, it's not optimized for low latency, efficient storage, or fastest possible transmission times. It's also not designed to handle concurrent writes; the applications using AtomEventStore are expected to address this problem through applications of the Single Writer pattern.
-
-## Reusable
-
-Although AtomEventStore comes with a few usable storage implementations out of the box, it's designed around the [SOLID principles](http://bit.ly/YOB2I0) in order to be reusable.
-
-- If you need to use another storage mechanism, you can [[write a custom storage implementation|Writing a custom storage implementation]].
-- If you need to use a custom XML serializer, you can [[write one|Writing a custom XML serializer]].
-
-Additionally, AtomEventStore's most frequently accessed APIs are based on the already well-defined interfaces `IEnumerable<T>` and `IObserver<T>`.
 
 ## Efficient
 

@@ -9,17 +9,9 @@ It was created to solve a particular set of problems:
 - It should be [[scalable|Scalable]].
 - It should be [[lock-free|Lock-free]].
 - It should be [[reusable|Reusable]].
-- It should be reasonably **efficient**.
+- It should be [[reasonably efficient|Efficient]].
 
 As always in software development, there are trade-offs involved, so while AtomEventStore is designed mainly with the above goals in mind, it's not optimized for low latency, efficient storage, or fastest possible transmission times. It's also not designed to handle concurrent writes; the applications using AtomEventStore are expected to address this problem through applications of the Single Writer pattern.
-
-## Efficient
-
-Despite its priority is first and foremost to be scalable, AtomEventStore still strives towards being reasonably efficient where possible.
-
-Since there's no server component, the client must perform all filtering and projection of an event stream. That involves reading the events from storage into memory, which, depending on the storage mechanism in use, may take some time. However, if the client knows that it isn't going to need to read the entire event stream, the choice of reading forwards or backwards through the event stream may impact performance. Therefore, AtomEventStore includes both a [[forward-reading Iterator|First-In, First-Out Iterator]] and a [[backwards-reading Iterator|Last-In, First-Out Iterator]].
-
-Additionally, both Iterators utilize a read-ahead strategy where they pre-fetch the next Atom Feed page to read once enumeration starts in earnest. Still, in order to prevent too many unnecessary pre-fetch operations, pre-fetching first kicks in when the Iterator moves past the first element in a sequence. Thus, peeking at the head of the sequence doesn't trigger a pre-fetch.
 
 # Credits
 

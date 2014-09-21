@@ -1,5 +1,7 @@
 You can read events either forwards or backwards. In both cases, reading events is based on the standard `IEnumerable<T>` interface.
 
+Events can be [[written|Writing events]] using the `AtomEventObserver<T>` class. 
+
 # Reading in original order
 
 If you want to read the events in the order they were written, with the oldest event first, you should use the *First-In, First-Out* reader:

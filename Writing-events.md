@@ -1,5 +1,7 @@
 You write events one at a time using the `AtomEventObserver<T>` class.
 
+Events can subsequently be [[read|Reading events]] using the `FifoEvents<T>` or `LifoEvents<T>` classes.
+
 # Synchronous writes
 
 `AtomEventObserver<T>` supports both synchronous and asynchronous writes. Synchronous writes offer the advantage that you can treat `AtomEventObserver<T>` as an `IObserver<T>`: 

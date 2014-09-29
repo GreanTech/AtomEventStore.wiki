@@ -13,7 +13,7 @@ public interface IAtomEventStorage
 }
 ```
 
-These methods are simple the *read* and *write* methods for the store.
+These methods are simply the *read* and *write* methods for the store.
 
 ## Writing XML
 

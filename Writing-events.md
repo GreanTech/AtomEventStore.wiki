@@ -7,7 +7,7 @@ Events can subsequently be [[read|Reading events]] using the `FifoEvents<T>` or 
 `AtomEventObserver<T>` supports both synchronous and asynchronous writes. Synchronous writes offer the advantage that you can treat `AtomEventObserver<T>` as an `IObserver<T>`: 
 
 ```C#
-IObserver<object> obs = new AtomEventObserver<object>(
+IObserver<IUserEvent> obs = new AtomEventObserver<IUserEvent>(
     eventStreamId, // a Guid
     pageSize,      // an Int32
     storage,       // an IAtomEventStorage object
@@ -23,7 +23,7 @@ var userCreated = new UserCreated
 obs.OnNext(userCreated);
 ```
 
-It's not necessary to explicitly declare `obs` as `IObserver<object>`: you can use the `var` keyword as well; this example just uses explicit variable declaration in order to make it clearer what's going on.
+It's not necessary to explicitly declare `obs` as `IObserver<IUserEvent>`: you can use the `var` keyword as well; this example just uses explicit variable declaration in order to make it clearer what's going on.
 
 When the call to `obs.OnNext` returns, the `userCreated` event has been written to `storage`.
 
@@ -32,7 +32,7 @@ When the call to `obs.OnNext` returns, the `userCreated` event has been written 
 Asynchronous writes can be done using the standard Task Parallel Library (TPL) model for asynchrony:
 
 ```C#
-var obs = new AtomEventObserver<object>(
+var obs = new AtomEventObserver<IUserEvent>(
     eventStreamId, // a Guid
     pageSize,      // an Int32
     storage,       // an IAtomEventStorage object

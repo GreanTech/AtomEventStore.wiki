@@ -27,6 +27,8 @@ It's not necessary to explicitly declare `obs` as `IObserver<IUserEvent>`: you c
 
 When the call to `obs.OnNext` returns, the `userCreated` event has been written to `storage`.
 
+The `serializer` variable can be any [[IContentSerializer|Writing a custom XML serializer]] implementation.
+
 # Asynchronous writes
 
 Asynchronous writes can be done using the standard Task Parallel Library (TPL) model for asynchrony:
@@ -51,3 +53,5 @@ await obs.AppendAsync(userCreated);
 Notice that since `AtomEventObserver<T>` uses the standard TPL model, you can use it with `async` and `await`.
 
 When the task returned by `obs.AppendAsync` completes, the `userCreated` event has been written to `storage`.
+
+The `serializer` variable can be any [[IContentSerializer|Writing a custom XML serializer]] implementation.

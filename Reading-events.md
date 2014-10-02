@@ -16,6 +16,8 @@ var firstEvent = events.First();
 
 It's not necessary to explicitly declare `events` as `IEnumerable<object>`: you can use the `var` keyword as well; this example just uses explicit variable declaration in order to make it clearer what's going on.
 
+The `serializer` variable can be any [[IContentSerializer|Writing a custom XML serializer]] implementation.
+
 # Reading in reverse order
 
 If you want to read the most recent events first, you can use the `LifoEvents<T>` class instead of `FifoEvents<T>`: it provides a *Last-In, First-Out* Iterator over the event stream.

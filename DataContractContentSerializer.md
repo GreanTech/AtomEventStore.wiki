@@ -1,6 +1,6 @@
 DataContractContentSerializer is one of AtomEventStore's [[built-in XML serializers|Built-in XML serializers]]. It's an [Adapter](http://en.wikipedia.org/wiki/Adapter_pattern) of [[IContentSerializer|Writing a custom XML serializer]] over [DataContractSerializer](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.datacontractserializer.aspx).
 
-In order to use it, your event types must be annotated with the appropriate Data Contract attributes, such as the [[DataContract]](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.datacontractattribute.aspx) attribute.
+In order to use it, your event types must be annotated with the appropriate Data Contract attributes, such as the [DataContract](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.datacontractattribute.aspx) attribute.
 
 Additionally, when creating a DataContractContentSerializer instance, you must supply an [[ITypeResolver|Built-in type resolvers]], which enables AtomEventStore to determine the destination type when deserializing XML.
 

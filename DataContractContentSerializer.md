@@ -52,24 +52,12 @@ public class EmailChanged
 
 Notice that each of these event classes are annotated with the `[DataContract]` and `[DataMember]` attributes.
 
-In order to create a `DataContractContentSerializer`, you can supply an implementation of `ITypeResolver` that maps the local and namespace names to the event types:
+In order to create a `DataContractContentSerializer`, you can ask it to supply an implementation of `ITypeResolver` that scans an assembly for types annotated with `[DataContract]` attributes:
 
 ```C#
-var serializer =
-    new DataContractContentSerializer(
-        new TypeResolutionTable(
-            new TypeResolutionEntry(
-                "urn:grean:samples:user-on-boarding",
-                "user-created",
-                typeof(UserCreated)),
-            new TypeResolutionEntry(
-                "urn:grean:samples:user-on-boarding",
-                "email-verified",
-                typeof(EmailVerified)),
-            new TypeResolutionEntry(
-                "urn:grean:samples:user-on-boarding",
-                "email-changed",
-                typeof(EmailChanged))));
+var serializer = new DataContractContentSerializer(
+    DataContractContentSerializer.CreateTypeResolver(
+        typeof(UserCreated).Assembly));
 ```
 
 The `serializer` can now be passed to [[readers|Reading events]] or [[writers|Writing events]] of event streams.

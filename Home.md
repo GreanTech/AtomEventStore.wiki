@@ -23,7 +23,7 @@ Clients must address these shortcomings via proper use of architecture, e.g. use
 
 AtomEventStore is a library with a top-level API organised around the well-known .NET interfaces `IEnumerable<T>` and `IObserver<T>`.
 
-- Events are [[written|Writing events]] using `IObserver<T>.OnNext`, although and asynchronous alternative is also available.
+- Events are [[written|Writing events]] using `IObserver<T>.OnNext`, although an asynchronous alternative is also available.
 - Events are [[read|Reading events]] using `IEnumerable<T>`.
 
 Supporting types enable clients to customize

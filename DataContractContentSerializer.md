@@ -60,4 +60,11 @@ var serializer = new DataContractContentSerializer(
         typeof(UserCreated).Assembly));
 ```
 
+However, a simpler convenience method called `Scan` exists to do that:
+
+```C#
+var serializer = DataContractContentSerializer.Scan(
+    typeof(UserCreated).Assembly);
+```
+
 The `serializer` can now be passed to [[readers|Reading events]] or [[writers|Writing events]] of event streams.

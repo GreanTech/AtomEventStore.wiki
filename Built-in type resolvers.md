@@ -55,3 +55,20 @@ var serializer = new DataContractContentSerializer(resolver);
 (All the code in this example is available in the unit test library in the AtomEventStore code base.)
 
 Notice that this example uses an example class (`UserCreated`) in order to get a type-safe reference to the assembly that contains all the event classes. The `CreateTypeResolver` method scans that assembly and returns an appropriate `ITypeResolver` instance, which can then be passed to the `DataContractContentSerializer` constructor.
+
+# Scan methods
+
+Both `DataContractContentSerializer` and `XmlContentSerializer` classes also come with a convenience method called `Scan`, which uses `CreateTypeResolver` in order to create create the desired `ITypeResolver` instance in a single method call.
+
+## Example
+
+This example demonstrates how to use `DataContractContentSerializer.Scan` to scan an assembly containing all the desired event classes:
+
+```C#
+var serializer = DataContractContentSerializer.Scan(
+    typeof(UserCreated).Assembly);
+```
+
+(All the code in this example is available in the unit test library in the AtomEventStore code base.)
+
+Notice that this example uses an example class (`UserCreated`) in order to get a type-safe reference to the assembly that contains all the event classes. The `Scan` method scans that assembly and returns an appropriate `ITypeResolver` instance.

@@ -396,3 +396,126 @@ var user = User.Fold(events);
 ```
 
 Using the Visitor pattern enables you to use a proper interface (like `IUserEvent`) as the generic type argument for both `FifoEvents<T>`, `LifoEvents<T>`, and `AtomEventObserver<T>`. Compared to the Acyclic Visitor implementation, it offfers a more type-safe solution, but at the expense of additional complexity. 
+
+## Interpreting events with F# using a Discriminated Union
+
+While interpretation and aggregation is either weakly typed or quite complicated using Object-Oriented C#, it can be simple and strongly typed in F#, using Discriminated Unions. Like the Visitor pattern example above, using a Discriminated Union in F# has the following advantages:
+
+- It's type-safe.
+- It documents, in static types, all the events that may appear in the system.
+- It reminds you, again via static typing, to consider how to handle all possible event types.
+- It enables you to use `FifoEvents<T>` and `LifoEvents<T>` with a more type-safe type argument than `obj`.
+
+Contrary to the Visitor example, there are few disadvantages, as Discriminated Unions is a core feature of F#, so the use of it is very idiomatic.
+
+### Example
+
+Consider a simple user sign-up process. A new user wishes to sign up for a service, so first provides a user name, password, and email address. Upon receiving the data, the system sends an email to the user, asking her or him to validate the address.
+
+The events in the system may include:
+
+- UserCreated
+- EmailVerified
+- EmailChanged
+
+(All the code in this example is available in the F# unit test library in the AtomEventStore code base.)
+
+The events are defined as record types:
+
+```F#
+[<CLIMutable>]
+type UserCreated = {
+    UserId : Guid
+    UserName : string
+    Password : string
+    Email : string }
+
+[<CLIMutable>]
+type EmailVerified = {
+    UserId : Guid
+    Email : string }
+
+[<CLIMutable>]
+type EmailChanged = {
+    UserId : Guid
+    NewEmail : string }
+```
+
+Such events can be [[written|Writing events]] to the underlying storage, because they are adorned with the `[<CLIMutable>]` attribute.
+
+A Discriminated Union defines all the events that can occur in the system:
+
+```F#
+type UserEvent =
+    | UserCreated of UserCreated
+    | EmailVerified of EmailVerified
+    | EmailChanged of EmailChanged
+```
+
+You can use `FifoEvents<UserEvent>` to play back the events in the same order they happened.
+
+If, for example, you want to interpret the event stream as one or more users, the first thing you'll need to do is to define a `User` record type:
+
+```F#
+type User = {
+    Id : Guid
+    Name : string
+    Password : string
+    Email : string
+    EmailVerified : bool }
+```
+
+In order to interpret a sequence of `UserEvent` records into one or more `User` values, you can define a module with the appropriate functions:
+
+```F#
+module UserEvents =
+    let createUser (uc : UserCreated) =
+        {
+            Id = uc.UserId
+            Name = uc.UserName
+            Password = uc.Password
+            Email = uc.Email
+            EmailVerified = false
+        }
+
+    let verifyEmail u = { u with EmailVerified = true }
+
+    let changeEmail ec u = { u with Email = ec.NewEmail; EmailVerified = false }
+
+    let applyEvent users e =
+        let findUser id = users |> Seq.find (fun x -> x.Id = id)
+        let updateUser u =
+            users
+            |> Seq.filter (fun x -> x.Id <> u.Id)
+            |> Seq.append [u]
+        match e with
+        | UserCreated uc -> users |> Seq.append [createUser uc]
+        | EmailVerified ev -> findUser ev.UserId |> verifyEmail |> updateUser
+        | EmailChanged ec -> findUser ec.UserId |> changeEmail ec |> updateUser
+
+    let foldEvents events =
+        events |> Seq.fold applyEvent Seq.empty
+```
+
+Notice that `createUser`, `verifyEmail`, and `changeEmail` are helper functions created with the sole purpose of making the `applyEvent` function easier to read; each of these three functions are only used once inside of `applyEvent`, so they could have been inlined.
+
+All three helper functions take the appropriate event as input, and returns a `User` value.
+
+The `applyEvent` function has the signature `seq<User> -> UserEvent -> seq<User>`; in other words, it takes an already (partially) populated sequence of users, as well as a single `UserEvent`, and returns a new sequence of users, with the event applied.
+
+It matches the incoming event with all the cases in the `UserEvent` Discriminated Union, and applies the result to the `users`. If the event is a `UserCreated` event, it creates a new `User` value and appends it to `users`; otherwise, it finds the affected user by its `Id`, applies the event to that value, and updates the users.
+
+Finally, the `foldEvents` function has the signature `seq<UserEvent> -> seq<User>`; in other words, it takes an event stream of `UserEvent` values, and interprets it as a sequence of `User` values. Since the event stream may contain more than one `UserCreated` event, the result may be more than a single `User` value.
+
+A client can use `FifoEvents<UserEvent>` to create a `User` value from an event stream:
+
+```F#
+let events =
+    FifoEvents<UserEvent>(
+        eventStreamId, // an UuidIri (basically, a Guid)
+        storage,       // an IAtomEventStorage object
+        serializer)    // an IContentSerializer object
+let users = events |> UserEvents.foldEvents
+```
+
+Using a Discriminated Union to interpret the event stream lets you use pattern matching and F#'s built-in aggregation functions to a arrive at a concice and type-safe solution.

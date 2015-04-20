@@ -1,8 +1,8 @@
 AtomEventStore supports as many independent event streams as the underlying storage mechanism can handle.
 
 - When using the [[file-based storage|AtomEventsInFiles]], the support is ultimately limited by how many files and folders can be stored under a single root folder.
-- When using [[Microsoft Azure BLOB storage|AtomEventsOnAzure]], the support is ultimately limited by the number and size of BLOBs that a sigle storage container can hold.
-- When using the [[memory-based storage|AtomEventsInMemory]], the support is ultimately limitied by the available memory of the client machine.
+- When using [[Microsoft Azure BLOB storage|AtomEventsOnAzure]], the support is ultimately limited by the number and size of BLOBs that a single storage container can hold.
+- When using the [[memory-based storage|AtomEventsInMemory]], the support is ultimately limited by the available memory of the client machine.
 
 When writing events to storage, each entry is appended to a document with a configurable page size. When the page is full, a new page is created, which guarantees that a write operation is never more costly than when the page size is reached.
 
